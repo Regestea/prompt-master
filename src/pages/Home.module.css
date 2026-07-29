@@ -1,0 +1,158 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-align: left;
+}
+
+/* ── Top bar ── */
+
+.topBar {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.connectionRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.providerLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-h);
+  white-space: nowrap;
+}
+
+.providerSelect {
+  padding: 6px 10px;
+  margin-right: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 13px;
+  font-family: var(--sans);
+  min-width: 180px;
+  cursor: pointer;
+}
+
+.providerSelect:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.responseTypeLabel {
+  font-size: 13px;
+  color: var(--text);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.responseTypeSelect {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 13px;
+  font-family: var(--sans);
+  cursor: pointer;
+}
+
+.responseTypeSelect:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+/* ── Workspace split ── */
+
+.workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.requestPanel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px;
+  overflow-y: auto;
+  border-bottom: 1px solid var(--border);
+}
+
+.responsePanel {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px;
+  overflow-y: auto;
+  min-height: 160px;
+  max-height: 40%;
+}
+
+.sectionHeader {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-h);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent);
+}
+
+/* ── Fields ── */
+
+.field {
+  margin-bottom: 16px;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-h);
+  margin-bottom: 4px;
+}
+
+.textInput {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 14px;
+  font-family: var(--sans);
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.textInput:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.promptBox {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: var(--code-bg);
+  color: var(--text-h);
+  font-size: 13px;
+  font-family: var(--mono);
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.promptBox:focus {
+  border-color: var(--accent);
+  outline: none;
+}
