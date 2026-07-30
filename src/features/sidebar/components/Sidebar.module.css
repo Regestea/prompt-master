@@ -28,6 +28,7 @@
   align-items: center;
   justify-content: center;
   transition: background 0.15s, color 0.15s;
+  flex-shrink: 0;
 }
 
 .bandBtn:hover {
@@ -42,4 +43,32 @@
 
 .bandSpacer {
   flex: 1;
+}
+
+@media (max-width: 768px) {
+  .band {
+    width: 40px;
+    padding: 6px 0;
+    gap: 2px;
+  }
+
+  .bandBtn {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .band {
+    width: 36px;
+    padding: 4px 0;
+    gap: 2px;
+  }
+
+  .bandBtn {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
 }

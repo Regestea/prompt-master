@@ -48,7 +48,6 @@
 }
 
 #root {
-  width: 1126px;
   max-width: calc(100% - 44px);
   margin-left: 44px;
   margin-right: auto;
@@ -60,8 +59,38 @@
   box-sizing: border-box;
 }
 
+@media (max-width: 768px) {
+  #root {
+    max-width: calc(100% - 40px);
+    margin-left: 40px;
+    border-inline: none;
+    border-right: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 480px) {
+  #root {
+    max-width: calc(100% - 36px);
+    margin-left: 36px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+}
+
 body {
   margin: 0;
+  background: #16171d;
+}
+
+[data-theme='light'] body,
+[data-theme='light'] {
+  background: #fff;
 }
 
 h1,
