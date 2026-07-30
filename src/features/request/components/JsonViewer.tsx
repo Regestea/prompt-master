@@ -17,7 +17,7 @@ export function JsonViewer({ value, onChange }: Props) {
   return (
     <div className={styles.jsonViewer}>
       <div className={styles.jsonToolbar}>
-        <span className={styles.jsonLabel}>Raw JSON</span>
+        <span className={styles.jsonLabel}>Example Output</span>
         <button className={styles.formatBtn} onClick={handleFormat} type="button">Format</button>
       </div>
       <textarea

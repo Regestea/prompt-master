@@ -4,7 +4,7 @@ import type { ResponseType, RequestState } from '../types'
 const defaultState: RequestState = {
   prompt: '',
   responseType: 'string',
-  jsonSchema: '',
+  exampleOutput: '',
   responseLog: '',
 }
 
@@ -19,8 +19,8 @@ export function useRequest() {
     setState(prev => ({ ...prev, responseType }))
   }, [])
 
-  const setJsonSchema = useCallback((jsonSchema: string) => {
-    setState(prev => ({ ...prev, jsonSchema }))
+  const setExampleOutput = useCallback((exampleOutput: string) => {
+    setState(prev => ({ ...prev, exampleOutput }))
   }, [])
 
   const setResponseLog = useCallback((responseLog: string) => {
@@ -31,5 +31,5 @@ export function useRequest() {
     setState(prev => ({ ...prev, responseLog: '' }))
   }, [])
 
-  return { state, setPrompt, setResponseType, setJsonSchema, setResponseLog, clearResponse }
+  return { state, setPrompt, setResponseType, setExampleOutput, setResponseLog, clearResponse }
 }
