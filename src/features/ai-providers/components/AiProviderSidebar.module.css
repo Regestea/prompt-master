@@ -22,7 +22,13 @@
   outline: none;
 }
 
-.form button[type="submit"] {
+.formActions {
+  display: flex;
+  gap: 8px;
+}
+
+.formActions button[type="submit"] {
+  flex: 1;
   padding: 8px 16px;
   border-radius: 6px;
   border: none;
@@ -34,8 +40,24 @@
   transition: opacity 0.2s;
 }
 
-.form button[type="submit"]:hover {
+.formActions button[type="submit"]:hover {
   opacity: 0.9;
+}
+
+.cancelBtn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cancelBtn:hover {
+  background: var(--accent-bg);
 }
 
 .list {
@@ -99,6 +121,20 @@
   gap: 4px;
 }
 
+.editBtn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--text);
+  padding: 0 4px;
+  line-height: 1;
+}
+
+.editBtn:hover {
+  color: var(--accent);
+}
+
 .removeBtn {
   background: none;
   border: none;
@@ -111,6 +147,11 @@
 
 .removeBtn:hover {
   color: #e53e3e;
+}
+
+.cardEditing {
+  border-color: var(--accent);
+  background: var(--accent-bg);
 }
 
 .empty {

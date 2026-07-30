@@ -6,7 +6,7 @@ const defaultSettings: Settings = {
   providers: [],
   agentProviderId: null,
   testApiProviderId: null,
-  theme: 'light',
+  theme: 'dark',
 }
 
 export function useSettings() {
@@ -45,6 +45,13 @@ export function useSettings() {
     setSettings(prev => ({ ...prev, providers: prev.providers.filter(p => p.id !== id) }))
   }, [])
 
+  const updateProvider = useCallback((id: string, provider: Omit<AiProvider, 'id'>) => {
+    setSettings(prev => ({
+      ...prev,
+      providers: prev.providers.map(p => p.id === id ? { ...provider, id } : p),
+    }))
+  }, [])
+
   const setAgentProvider = useCallback((id: string | null) => {
     setSettings(prev => ({ ...prev, agentProviderId: id }))
   }, [])
@@ -57,5 +64,5 @@ export function useSettings() {
     setSettings(prev => ({ ...prev, theme: prev.theme === 'light' ? 'dark' : 'light' }))
   }, [])
 
-  return { settings, loaded, addProvider, removeProvider, setAgentProvider, setTestApiProvider, toggleTheme }
+  return { settings, loaded, addProvider, updateProvider, removeProvider, setAgentProvider, setTestApiProvider, toggleTheme }
 }

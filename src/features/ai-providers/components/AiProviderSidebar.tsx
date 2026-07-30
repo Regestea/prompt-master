@@ -5,19 +5,38 @@ import styles from './AiProviderSidebar.module.css'
 interface Props {
   providers: AiProvider[]
   onAdd: (provider: Omit<AiProvider, 'id'>) => void
+  onUpdate: (id: string, provider: Omit<AiProvider, 'id'>) => void
   onRemove: (id: string) => void
 }
 
 const emptyForm = { type: 'api' as ProviderType, displayName: '', url: '', apiKey: '', modelName: '' }
 
-export function AiProviderSidebar({ providers, onAdd, onRemove }: Props) {
+export function AiProviderSidebar({ providers, onAdd, onUpdate, onRemove }: Props) {
   const [form, setForm] = useState(emptyForm)
+  const [editingId, setEditingId] = useState<string | null>(null)
+
+  const editingProvider = editingId ? providers.find(p => p.id === editingId) : null
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!form.displayName.trim() || !form.url.trim() || !form.apiKey.trim() || !form.modelName.trim()) return
-    onAdd({ ...form, displayName: form.displayName.trim() })
+    if (editingId) {
+      onUpdate(editingId, { ...form, displayName: form.displayName.trim() })
+    } else {
+      onAdd({ ...form, displayName: form.displayName.trim() })
+    }
     setForm(emptyForm)
+    setEditingId(null)
+  }
+
+  const handleEdit = (p: AiProvider) => {
+    setForm({ type: p.type, displayName: p.displayName, url: p.url, apiKey: p.apiKey, modelName: p.modelName })
+    setEditingId(p.id)
+  }
+
+  const handleCancel = () => {
+    setForm(emptyForm)
+    setEditingId(null)
   }
 
   return (
@@ -51,7 +70,12 @@ export function AiProviderSidebar({ providers, onAdd, onRemove }: Props) {
           value={form.modelName}
           onChange={e => setForm(f => ({ ...f, modelName: e.target.value }))}
         />
-        <button type="submit">Add Provider</button>
+        <div className={styles.formActions}>
+          <button type="submit">{editingId ? 'Update' : 'Add'} Provider</button>
+          {editingId && (
+            <button type="button" className={styles.cancelBtn} onClick={handleCancel}>Cancel</button>
+          )}
+        </div>
       </form>
 
       <div className={styles.list}>
@@ -59,7 +83,7 @@ export function AiProviderSidebar({ providers, onAdd, onRemove }: Props) {
           <p className={styles.empty}>No providers configured yet.</p>
         )}
         {providers.map(p => (
-          <div key={p.id} className={styles.card}>
+          <div key={p.id} className={`${styles.card} ${editingId === p.id ? styles.cardEditing : ''}`}>
             <div className={styles.info}>
               <strong>{p.displayName}</strong>
               <span className={styles.meta}>
@@ -70,11 +94,8 @@ export function AiProviderSidebar({ providers, onAdd, onRemove }: Props) {
               </span>
             </div>
             <div className={styles.actions}>
-              <button
-                className={styles.removeBtn}
-                onClick={() => onRemove(p.id)}
-                title="Remove"
-              >×</button>
+              <button className={styles.editBtn} onClick={() => handleEdit(p)} title="Edit">✎</button>
+              <button className={styles.removeBtn} onClick={() => onRemove(p.id)} title="Remove">×</button>
             </div>
           </div>
         ))}

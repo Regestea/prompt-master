@@ -3,7 +3,7 @@ import { AiProviderSidebar } from '../features/ai-providers'
 import styles from '../App.module.css'
 
 export function ProvidersPage() {
-  const { settings, addProvider, removeProvider } = useSettings()
+  const { settings, addProvider, updateProvider, removeProvider } = useSettings()
 
   return (
     <div className={styles.page}>
@@ -11,6 +11,7 @@ export function ProvidersPage() {
       <AiProviderSidebar
         providers={settings.providers}
         onAdd={addProvider}
+        onUpdate={updateProvider}
         onRemove={removeProvider}
       />
     </div>
